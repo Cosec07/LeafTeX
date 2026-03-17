@@ -15,11 +15,14 @@ import {
   CheckCircle2,
   X,
   Menu,
+  Sparkles,
 } from "lucide-react";
 
 import FileTree, { FileNode } from "../components/FileTree";
 import TextEditor from "../components/Editor";
 import PdfViewer from "../components/PdfViewer";
+import AiModal from "../components/AiModal";
+import { useEditorInsertion } from "../hooks/useEditorInsertion";
 
 export default function ProjectPage() {
   const { id } = useParams<{ id: string }>();
@@ -33,8 +36,10 @@ export default function ProjectPage() {
   const [saveComplete, setSaveComplete] = useState(false);
   const [isCompiling, setIsCompiling] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [aiModalOpen, setAiModalOpen] = useState(false);
 
   const saveTimeout = useRef<number | null>(null);
+  const { setEditorInstance, insertCode } = useEditorInsertion();
 
   const [pdfData, setPdfData] = useState<Uint8Array | null>(null);
 
@@ -123,6 +128,11 @@ export default function ProjectPage() {
     } finally {
       setIsCompiling(false);
     }
+  };
+
+  // Handle editor mount for AI insertion
+  const handleEditorMount = (editor: any) => {
+    setEditorInstance(editor);
   };
 
   const SaveStatus = () => {
@@ -225,7 +235,7 @@ export default function ProjectPage() {
 
             <div className="flex-1 overflow-auto">
               {activeTab ? (
-                <TextEditor content={content} onChange={handleEdit} />
+                <TextEditor content={content} onChange={handleEdit} onMount={handleEditorMount} />
               ) : (
                 <div className="h-full flex items-center justify-center text-gray-500">
                   Select a file to begin editing
@@ -241,18 +251,28 @@ export default function ProjectPage() {
 
             {/* Toolbar */}
             <div className="flex items-center justify-between p-2 border-b border-gray-700 bg-gray-800 h-10">
-              <button
-                onClick={compileProject}
-                disabled={isCompiling}
-                className="flex items-center px-4 py-1.5 text-sm bg-green-600 text-white rounded hover:bg-green-700 disabled:opacity-40"
-              >
-                {isCompiling ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                ) : (
-                  <Play className="mr-2 h-4 w-4" />
-                )}
-                Compile
-              </button>
+              <div className="flex gap-2">
+                <button
+                  onClick={compileProject}
+                  disabled={isCompiling}
+                  className="flex items-center px-4 py-1.5 text-sm bg-green-600 text-white rounded hover:bg-green-700 disabled:opacity-40"
+                >
+                  {isCompiling ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : (
+                    <Play className="mr-2 h-4 w-4" />
+                  )}
+                  Compile
+                </button>
+
+                <button
+                  onClick={() => setAiModalOpen(true)}
+                  className="flex items-center px-4 py-1.5 text-sm bg-purple-600 text-white rounded hover:bg-purple-700"
+                >
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  AI Assistant
+                </button>
+              </div>
 
               <div className="text-sm"><SaveStatus /></div>
             </div>
@@ -263,6 +283,13 @@ export default function ProjectPage() {
           </Panel>
         </PanelGroup>
       </div>
+
+      {/* AI Modal */}
+      <AiModal
+        open={aiModalOpen}
+        onClose={() => setAiModalOpen(false)}
+        onInsertCode={insertCode}
+      />
     </div>
   );
 }

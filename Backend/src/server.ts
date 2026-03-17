@@ -4,10 +4,20 @@ import fs from "fs";
 import path from "path";
 import { listFiles, readFileContent, getProjectRoot } from "./filesys";
 import { exec } from "child_process";
+import dotenv from "dotenv";
+import { ClaudeService } from "./ai";
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+// Load environment variables
+dotenv.config();
+
+// Initialize Claude AI service
+const claudeService = process.env.ANTHROPIC_API_KEY
+  ? new ClaudeService(process.env.ANTHROPIC_API_KEY)
+  : null;
 
 // Absolute path to project folder
 const PROJECTS_DIR = path.join("/data/kaushik/LeafTeX/projects");
@@ -147,6 +157,33 @@ app.get("/api/pdf/:project", (req, res) => {
 
   res.setHeader("Content-Type", "application/pdf");
   res.sendFile(pdfPath);
+});
+
+// -------------------------------
+// AI LATEX GENERATION (STREAMING)
+// -------------------------------
+app.post("/api/ai/generate", async (req, res) => {
+  if (!claudeService) {
+    return res.status(503).json({
+      error: "AI service not configured. Set ANTHROPIC_API_KEY in .env"
+    });
+  }
+
+  try {
+    const { messages, maxTokens } = req.body;
+
+    if (!messages || !Array.isArray(messages)) {
+      return res.status(400).json({
+        error: "Invalid request. 'messages' array required."
+      });
+    }
+
+    await claudeService.streamCompletion({ messages, maxTokens }, res);
+  } catch (error: any) {
+    if (!res.headersSent) {
+      res.status(500).json({ error: error.message });
+    }
+  }
 });
 
 // -------------------------------

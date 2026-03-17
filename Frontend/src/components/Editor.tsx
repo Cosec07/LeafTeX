@@ -1,11 +1,13 @@
-import Editor from "@monaco-editor/react";
+import Editor, { OnMount } from "@monaco-editor/react";
 
 export default function TextEditor({
   content,
-  onChange
+  onChange,
+  onMount
 }: {
   content: string;
   onChange: (value: string) => void;
+  onMount?: OnMount;
 }) {
   return (
     <Editor
@@ -13,6 +15,7 @@ export default function TextEditor({
       defaultLanguage="latex"
       value={content}
       onChange={(val) => onChange(val ?? "")}
+      onMount={onMount}
       theme="vs-dark"
       options={{
         fontSize: 14,

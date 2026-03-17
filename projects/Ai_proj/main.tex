@@ -1,0 +1,185 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+
+% Page geometry
+\geometry{left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
+
+% Color definitions
+\definecolor{headercolor}{RGB}{0, 51, 102}
+\definecolor{accentcolor}{RGB}{0, 102, 204}
+
+% Section formatting
+\titleformat{\section}
+  {\large\bfseries\color{headercolor}}
+  {}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{10pt}{5pt}
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accentcolor,
+    urlcolor=accentcolor,
+    pdftitle={Software Engineer Resume},
+}
+
+% Custom commands
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+% Remove page numbers
+\pagestyle{empty}
+
+\begin{document}
+
+% ========== HEADER ==========
+\begin{center}
+    {\Huge\bfseries\color{headercolor} FIRST NAME LAST NAME} \\ \vspace{5pt}
+    \small
+    \faIcon{phone} \textbf{(123) 456-7890} $|$
+    \faIcon{envelope} \href{mailto:email@example.com}{email@example.com} $|$
+    \faIcon{linkedin} \href{https://linkedin.com/in/username}{linkedin.com/in/username} $|$
+    \faIcon{github} \href{https://github.com/username}{github.com/username} $|$
+    \faIcon{globe} \href{https://yourwebsite.com}{yourwebsite.com}
+\end{center}
+
+% ========== PROFESSIONAL SUMMARY ==========
+\section{Professional Summary}
+Highly motivated Software Engineer with X+ years of experience designing, developing, and deploying scalable applications. Proficient in multiple programming languages and frameworks with strong problem-solving abilities. Proven track record of delivering high-quality software solutions in Agile environments.
+
+% ========== TECHNICAL SKILLS ==========
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Programming Languages:} Java, Python, C++, JavaScript, TypeScript, Go, Rust, SQL \\
+     \textbf{Web Technologies:} React, Angular, Vue.js, Node.js, Express.js, HTML5, CSS3, REST APIs, GraphQL \\
+     \textbf{Frameworks \& Libraries:} Spring Boot, Django, Flask, FastAPI, .NET Core, TensorFlow, PyTorch \\
+     \textbf{Databases:} PostgreSQL, MySQL, MongoDB, Redis, Cassandra, DynamoDB, Elasticsearch \\
+     \textbf{Cloud \& DevOps:} AWS (EC2, S3, Lambda, RDS), Azure, GCP, Docker, Kubernetes, Jenkins, CI/CD \\
+     \textbf{Tools \& Platforms:} Git, GitHub/GitLab, JIRA, Confluence, Postman, VS Code, IntelliJ IDEA \\
+     \textbf{Methodologies:} Agile/Scrum, TDD, Microservices Architecture, System Design, OOP, Design Patterns \\
+     \textbf{Other:} Data Structures \& Algorithms, Machine Learning, Linux/Unix, Networking, Security Best Practices
+    }}
+\end{itemize}
+
+% ========== PROFESSIONAL EXPERIENCE ==========
+\section{Professional Experience}
+\begin{itemize}[leftmargin=0.15in, label={}]
+
+    \resumeSubheading
+      {Senior Software Engineer}{Month Year -- Present}
+      {Company Name}{City, State}
+      \begin{itemize}[leftmargin=0.15in]
+        \resumeItem{Developed and maintained microservices handling 10M+ daily requests using Java Spring Boot and Kubernetes}
+        \resumeItem{Architected RESTful APIs and GraphQL endpoints consumed by web and mobile applications}
+        \resumeItem{Optimized database queries reducing response time by 40\% and improving system throughput}
+        \resumeItem{Implemented CI/CD pipelines using Jenkins and Docker, reducing deployment time by 60\%}
+        \resumeItem{Mentored junior engineers and conducted code reviews ensuring code quality and best practices}
+        \resumeItem{Collaborated with cross-functional teams in Agile environment to deliver features on schedule}
+      \end{itemize}
+
+    \resumeSubheading
+      {Software Engineer}{Month Year -- Month Year}
+      {Company Name}{City, State}
+      \begin{itemize}[leftmargin=0.15in]
+        \resumeItem{Built full-stack web applications using React, Node.js, and PostgreSQL serving 100K+ users}
+        \resumeItem{Implemented authentication and authorization systems using OAuth 2.0 and JWT}
+        \resumeItem{Designed and developed automated testing suites achieving 85\% code coverage}
+        \resumeItem{Participated in on-call rotation and resolved production incidents with 99.9\% uptime SLA}
+        \resumeItem{Integrated third-party APIs and services including payment gateways and analytics platforms}
+      \end{itemize}
+
+    \resumeSubheading
+      {Software Engineering Intern}{Month Year -- Month Year}
+      {Company Name}{City, State}
+      \begin{itemize}[leftmargin=0.15in]
+        \resumeItem{Contributed to development of internal tools using Python and Django framework}
+        \resumeItem{Wrote unit tests and integration tests following TDD methodology}
+        \resumeItem{Participated in daily standups, sprint planning, and retrospective meetings}
+        \resumeItem{Documented technical specifications and API documentation for team reference}
+      \end{itemize}
+
+\end{itemize}
+
+% ========== PROJECTS ==========
+\section{Projects}
+\begin{itemize}[leftmargin=0.15in, label={}]
+
+    \resumeProjectHeading
+      {\textbf{Project Name} $|$ \emph{React, Node.js, MongoDB, AWS}}{Month Year -- Month Year}
+      \begin{itemize}[leftmargin=0.15in]
+        \resumeItem{Developed a real-time collaborative platform enabling team productivity and communication}
+        \resumeItem{Implemented WebSocket connections for live updates and notifications}
+        \resumeItem{Deployed on AWS using EC2, S3, and CloudFront with automated scaling}
+        \resumeItem{GitHub: \href{https://github.com/username/project}{github.com/username/project}}
+      \end{itemize}
+
+    \resumeProjectHeading
+      {\textbf{Project Name} $|$ \emph{Python, TensorFlow, Flask, Docker}}{Month Year -- Month Year}
+      \begin{itemize}[leftmargin=0.15in]
+        \resumeItem{Created machine learning model for image classification achieving 92\% accuracy}
+        \resumeItem{Built REST API to serve predictions with response time under 200ms}
+        \resumeItem{Containerized application using Docker for consistent deployment across environments}
+      \end{itemize}
+
+\end{itemize}
+
+% ========== EDUCATION ==========
+\section{Education}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \resumeSubheading
+      {Bachelor of Science in Computer Science}{Graduation: Month Year}
+      {University Name}{City, State}
+      \begin{itemize}[leftmargin=0.15in]
+        \resumeItem{GPA: 3.8/4.0}
+        \resumeItem{Relevant Coursework: Data Structures, Algorithms, Operating Systems, Database Systems, Software Engineering, Computer Networks, Artificial Intelligence}
+        \resumeItem{Dean's List: Fall 20XX, Spring 20XX}
+      \end{itemize}
+\end{itemize}
+
+% ========== CERTIFICATIONS ==========
+\section{Certifications}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     AWS Certified Solutions Architect -- Associate \hfill \textit{Month Year} \\
+     Certified Kubernetes Administrator (CKA) \hfill \textit{Month Year} \\
+     Oracle Certified Professional, Java SE Programmer \hfill \textit{Month Year}
+    }}
+\end{itemize}
+
+% ========== ACHIEVEMENTS & AWARDS ==========
+\section{Achievements \& Awards}
+\begin{itemize}[leftmargin=0.15in]
+    \resumeItem{Winner, Company Hackathon 20XX -- Built innovative solution for customer engagement}
+    \resumeItem{Published technical blog posts on Medium with 10K+ views on software architecture topics}
+    \resumeItem{Open source contributor to popular GitHub projects (500+ stars, 100+ forks)}
+    \resumeItem{Speaker at Local Tech Meetup on "Microservices Best Practices"}
+\end{itemize}
+
+\end{document}
+```
